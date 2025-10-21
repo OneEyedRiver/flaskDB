@@ -1,0 +1,59 @@
+<h2>Hello World</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+<form method="GET" action="{{ url_for('index') }}">
+    <input type="text" name="search" placeholder="Enter Search"><br>
+    <button type="submit">Enter</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Date Added</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for our_user in our_users %}
+        <tr>
+            <td>{{ our_user.name }}</td>
+            <td>{{ our_user.email }}</td>
+            <td>{{ our_user.date_added }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('delete_user', id=our_user.id) }}">
+                <button type="submit">Delete</button>
+                </form>
+                <a href="{{ url_for('index', id=our_user.id) }}">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+
+<form method="POST" action="{{ url_for('index', id= user_id) }}">
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.name.label(class='form-label') }}<br>
+        {{ form.name(class='form-controll') }}<br>
+    </div><br>
+        <div>
+        {{ form.email.label(class='form-label') }}<br>
+        {{ form.email(class='form-controll') }}<br>
+    </div><br>
+        <div>
+ 
+        {{ form.submit(value="Update" if is_update else 'Add') }}<br>
+    </div><br>
+</form>
